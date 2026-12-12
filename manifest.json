@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "پاک‌کنندهٔ اطلاعات سایت",
+  "version": "2.0.1",
+  "description": "ردِ سایت‌هایی را که خودت تعیین می‌کنی، دستی یا خودکار پاک می‌کند: تاریخچه، جستجوهای مربوط، کوکی، حافظهٔ سایت، کش و فهرست دانلودها.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "browsingData",
+    "cookies",
+    "history",
+    "downloads",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "پاک‌کنندهٔ اطلاعات سایت",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://github.com/HamiCraft"
+}

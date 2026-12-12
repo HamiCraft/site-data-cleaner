@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>پاک‌کنندهٔ اطلاعات سایت</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>پاک‌کنندهٔ اطلاعات سایت</h1>
+  <p class="lead">فقط ردِ سایت‌های این فهرست (با زیردامنه‌ها و جستجوهای مربوط) پاک می‌شود.</p>
+
+  <section class="auto">
+    <label class="switch"><input type="checkbox" id="autoOn"> <strong>پاک‌سازی خودکار</strong></label>
+    <small id="lastAuto"></small>
+  </section>
+
+  <form id="addForm">
+    <input id="site" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" aria-label="آدرس سایت">
+    <button type="submit" class="primary">افزودن</button>
+  </form>
+
+  <ul id="list"></ul>
+  <p id="empty" class="muted" hidden>هنوز سایتی اضافه نکرده‌ای. آدرسش را بالا بنویس.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <button type="button" id="wipeAll" class="wipe" hidden>پاک‌سازی همه</button>
+
+  <details>
+    <summary>چه چیزهایی پاک شود؟</summary>
+    <label><input type="checkbox" data-opt="history"> تاریخچهٔ خود سایت</label>
+    <label><input type="checkbox" data-opt="searches"> جستجوهای مربوط به سایت <small>در گوگل، بینگ، یوتیوب و… و لینک‌های واسطهٔ گوگل</small></label>
+    <label><input type="checkbox" data-opt="deep"> حالت عمیق <small>هر صفحهٔ دیگری که اسم سایت در عنوان یا آدرسش باشد؛ اول «پیش‌نمایش» را ببین</small></label>
+    <label><input type="checkbox" data-opt="cookies"> کوکی‌ها <small>از حساب سایت خارج می‌شوی</small></label>
+    <label><input type="checkbox" data-opt="storage"> حافظهٔ سایت <small>localStorage، IndexedDB، Cache Storage و Service Worker</small></label>
+    <label><input type="checkbox" data-opt="cache"> کش مرورگر برای این سایت</label>
+    <label><input type="checkbox" data-opt="downloads"> فهرست دانلودها <small>خود فایل‌ها حذف نمی‌شوند</small></label>
+    <label><input type="checkbox" data-opt="resetTabs"> در پاک‌سازی دستی، تب‌های بازِ سایت به «تب جدید» بروند</label>
+  </details>
+
+  <details>
+    <summary>زمان‌بندی خودکار</summary>
+    <label>بعد از بستن آخرین تب سایت، صبر کن:
+      <select id="graceMinutes">
+        <option value="0.5">۳۰ ثانیه</option><option value="2">۲ دقیقه</option>
+        <option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option>
+      </select>
+      <small>اگر برای پرداخت یا ورود از سایت بیرون می‌روی، مهلت را بیشتر کن.</small>
+    </label>
+    <label>بررسی دوره‌ای هر:
+      <select id="sweepMinutes">
+        <option value="1">۱ دقیقه</option><option value="5">۵ دقیقه</option>
+        <option value="15">۱۵ دقیقه</option><option value="60">۱ ساعت</option>
+      </select>
+    </label>
+  </details>
+
+  <details>
+    <summary>پیشنهادها هنوز می‌آیند؟</summary>
+    <p class="muted">اگر با حساب گوگل وارد شده‌ای، جستجوها ممکن است روی خود حساب هم ذخیره شده باشند. افزونه به آن‌ها دست نمی‌زند.</p>
+    <p><a href="https://myactivity.google.com/" target="_blank" rel="noreferrer">باز کردن My Activity گوگل</a></p>
+  </details>
+
+  <footer class="credit">
+    ساخته‌شده توسط <a href="https://github.com/HamiCraft" target="_blank" rel="noreferrer" dir="ltr">HamiCraft</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
